@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hero-dark: #0B1C30;
+  --color-on-hero-dark: #FFFFFF;
+  --color-hero-surface: #133155;
+  --color-on-hero-surface: #D5E3FF;
+  --color-brand-gold: #1E3A5F;
+  --color-on-brand-gold: #FFFFFF;
+  --color-brand-orange: #1E3A5F;
+  --color-on-brand-orange: #FFFFFF;
+  --color-whatsapp: #15803D;
+  --color-on-whatsapp: #FFFFFF;
+  --color-whatsapp-link: #15803D;
+
+  --color-light-primary: #022448;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #D5E3FF;
+  --color-light-on-primary-container: #001C3B;
+  --color-light-secondary: #515F74;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-background: #F8F9FF;
+  --color-light-on-background: #0B1C30;
+  --color-light-surface: #F8F9FF;
+  --color-light-surface-dim: #EFF4FF;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #EFF4FF;
+  --color-light-surface-container: #E5EEFF;
+  --color-light-on-surface: #0B1C30;
+  --color-light-on-surface-variant: #43474E;
+  --color-light-outline: #74777F;
+  --color-light-outline-variant: #C4C6CF;
+  --color-light-inverse-primary: #93CCFF;
+
+  --font-display: "Red Hat Text", system-ui, sans-serif;
+  --font-headline: "Red Hat Text", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-label: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #93CCFF;
+    outline-offset: 2px;
+  }
+}
+
+/* Açılış (Hero) kayarak gelme animasyonları — hafif ve hızlı (compositor-only) */
+@keyframes heroSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: heroSlideUp 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-enter-delay-1 {
+  animation: heroSlideUp 480ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+}
+
+.hero-enter-delay-2 {
+  animation: heroSlideUp 480ms cubic-bezier(0.16, 1, 0.3, 1) 190ms both;
+}
+
+/* Kaydırıldıkça yumuşakça beliren bölümler */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Kart ve düğme hover hareketleri — abartısız */
+.interactive-card {
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.interactive-card:hover {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.interactive-btn {
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    opacity 160ms ease-out;
+}
+
+.interactive-btn:hover {
+  transform: scale(1.025);
+}
+
+.interactive-btn:active {
+  transform: scale(0.985);
+}
+
+/* Erişilebilirlik: Hareketi azalt tercihi */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter,
+  .hero-enter-delay-1,
+  .hero-enter-delay-2 {
+    animation: none;
+  }
+
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .interactive-card:hover,
+  .interactive-btn:hover,
+  .interactive-btn:active {
+    transform: none;
+  }
+}

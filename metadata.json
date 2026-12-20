@@ -1,0 +1,6 @@
+{
+  "name": "Keskinler Yapı Malzemeleri",
+  "description": "Sakarya Erenler'de el aletleri, elektrikli el aletleri, elektrik malzemeleri, yapıştırıcı ve kimyasallar. Pazar açık. WhatsApp'tan fiyat sorun.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
