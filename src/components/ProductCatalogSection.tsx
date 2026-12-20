@@ -211,6 +211,7 @@ export function ProductCatalogSection({
                     key={product.id}
                     product={product}
                     categoryTitle={categoryTitle}
+                    categoryId={CATEGORIES.find((c) => c.title === categoryTitle)?.id || 'product'}
                     onSelect={() => setSelected({ product, categoryTitle })}
                   />
                 ))}
@@ -245,7 +246,9 @@ export function ProductCatalogSection({
                       <ImageWithFallback
                         src={cat.coverImage}
                         alt={cat.title}
+                        fallbackType={cat.id as 'el-aletleri' | 'elektrikli-el-aletleri' | 'elektrik-malzemeleri' | 'yapistirici-kimyasallar'}
                         className="w-full h-full object-contain"
+                        fallbackClassName="w-full h-full rounded-md"
                       />
                     </div>
 
@@ -282,6 +285,7 @@ export function ProductCatalogSection({
                             key={product.id}
                             product={product}
                             categoryTitle={cat.title}
+                            categoryId={cat.id}
                             onSelect={() => setSelected({ product, categoryTitle: cat.title })}
                           />
                         ))}
@@ -328,7 +332,10 @@ export function ProductCatalogSection({
                   src={selected.product.image}
                   alt={selected.product.title}
                   loading="eager"
+                  fallbackType={(CATEGORIES.find((c) => c.title === selected.categoryTitle)?.id || 'product') as 'el-aletleri' | 'elektrikli-el-aletleri' | 'elektrik-malzemeleri' | 'yapistirici-kimyasallar' | 'product'}
+                  brand={selected.product.brand}
                   className="w-full h-full object-contain"
+                  fallbackClassName="w-full h-full rounded-lg"
                 />
               </div>
 
@@ -393,10 +400,11 @@ export function ProductCatalogSection({
 interface ProductCardProps {
   product: ProductItem;
   categoryTitle: string;
+  categoryId: string;
   onSelect: () => void;
 }
 
-function ProductCard({ product, onSelect }: ProductCardProps) {
+function ProductCard({ product, categoryId, onSelect }: ProductCardProps) {
   return (
     <div
       role="button"
@@ -414,7 +422,10 @@ function ProductCard({ product, onSelect }: ProductCardProps) {
         <ImageWithFallback
           src={product.image}
           alt={product.title}
+          fallbackType={categoryId as 'el-aletleri' | 'elektrikli-el-aletleri' | 'elektrik-malzemeleri' | 'yapistirici-kimyasallar' | 'product'}
+          brand={product.brand}
           className="w-full h-full object-contain"
+          fallbackClassName="w-full h-full rounded-lg"
         />
       </div>
 

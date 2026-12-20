@@ -48,8 +48,8 @@ export function Header({ onNavigate }: HeaderProps) {
             src={SITE_INFO.logoUrl}
             alt="Keskinler Yapı Malzemeleri Logo"
             loading="eager"
+            fallbackType="logo"
             className="w-9 h-9 rounded-lg object-contain bg-white shrink-0"
-            fallbackClassName="w-9 h-9 rounded-lg bg-hero-dark text-white p-1.5"
           />
           <span className="font-headline font-bold text-[17px] tracking-tight text-hero-dark">
             {SITE_INFO.shortName}

@@ -125,6 +125,7 @@ export default function App() {
                     alt="Keskinler Yapı Malzemeleri akülü matkap, vidalama ve avuç taşlama makineleri"
                     loading="eager"
                     theme="dark"
+                    fallbackType="hero"
                     className="w-full h-full object-cover object-center"
                     fallbackClassName="w-full h-full"
                   />
@@ -168,7 +169,9 @@ export default function App() {
                       <ImageWithFallback
                         src={category.coverImage}
                         alt={category.title}
+                        fallbackType={category.id as 'el-aletleri' | 'elektrikli-el-aletleri' | 'elektrik-malzemeleri' | 'yapistirici-kimyasallar'}
                         className="w-full h-full object-contain"
+                        fallbackClassName="w-full h-full rounded-lg"
                       />
                     </button>
 
@@ -220,8 +223,10 @@ export default function App() {
                 <ImageWithFallback
                   src={SITE_INFO.whyUsImageUrl}
                   alt="Keskinler Yapı Malzemeleri el aletleri"
+                  fallbackType="why-us"
+                  theme="dark"
                   className="w-full h-full min-h-[260px] object-cover rounded-lg"
-                  fallbackClassName="w-full min-h-[260px] bg-hero-dark text-light-inverse-primary rounded-lg"
+                  fallbackClassName="w-full min-h-[260px] rounded-lg"
                 />
               </div>
 
@@ -411,8 +416,8 @@ export default function App() {
               <ImageWithFallback
                 src={SITE_INFO.logoUrl}
                 alt="Keskinler Yapı Malzemeleri Logo"
+                fallbackType="logo"
                 className="w-9 h-9 rounded-lg object-contain bg-white p-0.5 shrink-0"
-                fallbackClassName="w-9 h-9 rounded-lg bg-hero-dark text-white p-1.5"
               />
               <span className="font-headline font-bold text-[17px] text-hero-dark">
                 {SITE_INFO.name}
