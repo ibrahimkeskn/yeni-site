@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Droplets,
   Hammer,
@@ -7,6 +7,7 @@ import {
   Wrench,
   Zap,
 } from 'lucide-react';
+import { PREVIEW_IMAGE_FALLBACKS } from '../data/catalog';
 
 export type FallbackType =
   | 'logo'
@@ -56,9 +57,26 @@ export function ImageWithFallback({
   fallbackType = 'product',
   brand,
 }: ImageWithFallbackProps) {
-  const [failed, setFailed] = useState(false);
+  // stage 0: primary local /images/... path
+  // stage 1: original preview URL fallback (works in authenticated preview)
+  // stage 2: clean branded icon fallback (never broken)
+  const backupSrc = PREVIEW_IMAGE_FALLBACKS[src];
+  const [stage, setStage] = useState<0 | 1 | 2>(src ? 0 : 2);
 
-  if (failed || !src) {
+  useEffect(() => {
+    setStage(src ? 0 : 2);
+  }, [src]);
+
+  const handleError = () => {
+    setStage((prev) => {
+      if (prev === 0 && backupSrc && backupSrc !== src) {
+        return 1;
+      }
+      return 2;
+    });
+  };
+
+  if (stage === 2) {
     if (fallbackType === 'logo') {
       return (
         <img
@@ -74,29 +92,17 @@ export function ImageWithFallback({
         <div
           role="img"
           aria-label={alt}
-          className={`relative flex flex-col items-center justify-center p-6 sm:p-8 bg-gradient-to-br from-[#133155] via-[#0F2744] to-[#0B1C30] text-white overflow-hidden ${fallbackClassName || className}`}
+          className={`relative flex flex-col items-center justify-center p-6 sm:p-10 bg-gradient-to-br from-[#163963] via-[#0F2744] to-[#0B1C30] text-white text-center overflow-hidden ${fallbackClassName || className}`}
         >
-          <div className="grid grid-cols-2 gap-3.5 sm:gap-4 w-full max-w-sm">
-            {[
-              { Icon: Wrench, label: 'El Aletleri', sub: 'İzeltaş · Knipex' },
-              { Icon: Hammer, label: 'Elektrikli Aletler', sub: 'Bosch · SGS' },
-              { Icon: Zap, label: 'Elektrik', sub: 'Viko · Cata · Far' },
-              { Icon: Droplets, label: 'Kimyasallar', sub: 'Dayson · Soudal' },
-            ].map(({ Icon, label, sub }) => (
-              <div
-                key={label}
-                className="rounded-xl bg-white/[0.07] border border-white/15 p-3.5 sm:p-4 flex flex-col gap-1.5"
-              >
-                <Icon className="w-6 h-6 text-light-inverse-primary shrink-0" aria-hidden="true" />
-                <span className="font-headline font-bold text-sm text-white leading-tight">
-                  {label}
-                </span>
-                <span className="text-[11px] text-on-hero-surface/80 truncate">
-                  {sub}
-                </span>
-              </div>
-            ))}
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center mb-4">
+            <Wrench className="w-7 h-7 sm:w-8 sm:h-8 text-light-inverse-primary" aria-hidden="true" />
           </div>
+          <p className="font-headline font-bold text-lg sm:text-2xl text-white tracking-tight">
+            Keskinler Yapı Malzemeleri
+          </p>
+          <p className="mt-2 text-xs sm:text-sm text-on-hero-surface/85 max-w-md leading-relaxed">
+            İzeltaş · Bosch · Knipex · Viko · Dayson · Soudal
+          </p>
         </div>
       );
     }
@@ -149,13 +155,15 @@ export function ImageWithFallback({
     );
   }
 
+  const currentSrc = stage === 0 ? src : backupSrc;
+
   return (
     <img
-      src={src}
+      src={currentSrc}
       alt={alt}
       loading={loading}
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={handleError}
       className={className}
     />
   );

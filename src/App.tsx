@@ -64,26 +64,26 @@ export default function App() {
         {/* HERO BÖLÜMÜ */}
         <section
           id="ust"
-          className="bg-hero-dark text-white pt-24 pb-10 sm:pt-28 sm:pb-14 lg:pt-28 lg:pb-16"
+          className="bg-hero-dark text-white pt-20 pb-10 sm:pt-24 sm:pb-12 lg:pt-28 lg:pb-16"
         >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              {/* Sol Kolon: Başlık, açıklama ve aksiyonlar */}
-              <div className="lg:col-span-6 flex flex-col gap-4 sm:gap-5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+              {/* Sol Kolon (Mobilde altta): Başlık, açıklama ve aksiyonlar */}
+              <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col gap-3.5 sm:gap-5">
                 <p className="hero-enter text-xs font-semibold tracking-wider text-light-inverse-primary uppercase">
                   {SITE_INFO.locationBadge}
                 </p>
 
-                <h1 className="hero-enter font-display font-bold text-[32px] sm:text-5xl lg:text-[48px] xl:text-[52px] leading-[1.1] tracking-tight text-white text-balance">
+                <h1 className="hero-enter font-display font-bold text-[30px] sm:text-4xl lg:text-[44px] xl:text-[50px] leading-[1.08] tracking-tight text-white text-balance">
                   Yapı işlerinizde{' '}
                   <span className="text-light-inverse-primary">güvenilir</span> adresiniz.
                 </h1>
 
-                <p className="hero-enter-delay-1 text-[15px] sm:text-base lg:text-[17px] text-on-hero-surface leading-relaxed max-w-lg text-pretty">
-                  Kaliteli ürün, uygun fiyat ve güvenilir hizmet Keskinler Yapı Malzemeleri&apos;nde. İhtiyacınız olan ürünleri güvenilir markalarla buluşturuyoruz.
+                <p className="hero-enter-delay-1 text-[15px] sm:text-base text-on-hero-surface leading-relaxed max-w-md text-pretty">
+                  Kaliteli ürün, uygun fiyat ve güvenilir hizmet. İhtiyacınız olan ürünleri seçkin markalarla buluşturuyoruz.
                 </p>
 
-                <div className="hero-enter-delay-2 flex flex-col gap-3 pt-1">
+                <div className="hero-enter-delay-2 flex flex-col gap-2.5 pt-1">
                   <a
                     href={SITE_INFO.whatsappDefaultMsg}
                     target="_blank"
@@ -94,32 +94,32 @@ export default function App() {
                     <span>WhatsApp&apos;tan Fiyat Sor</span>
                   </a>
 
-                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5">
+                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                     <a
                       href={SITE_INFO.phone1Href}
-                      className="interactive-btn inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-2.5 rounded-full bg-hero-surface border border-white/20 hover:border-light-inverse-primary text-white font-mono font-semibold text-xs sm:text-sm tabular-nums whitespace-nowrap"
+                      className="interactive-btn inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-full bg-hero-surface border border-white/20 hover:border-light-inverse-primary text-white font-mono font-semibold text-xs sm:text-[13px] tabular-nums whitespace-nowrap"
                     >
-                      <Phone className="w-4 h-4 text-light-inverse-primary shrink-0" aria-hidden="true" />
+                      <Phone className="w-3.5 h-3.5 text-light-inverse-primary shrink-0" aria-hidden="true" />
                       <span>{SITE_INFO.phone1Display}</span>
                     </a>
                     <a
                       href={SITE_INFO.phone2Href}
-                      className="interactive-btn inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-2.5 rounded-full bg-hero-surface border border-white/20 hover:border-light-inverse-primary text-white font-mono font-semibold text-xs sm:text-sm tabular-nums whitespace-nowrap"
+                      className="interactive-btn inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-full bg-hero-surface border border-white/20 hover:border-light-inverse-primary text-white font-mono font-semibold text-xs sm:text-[13px] tabular-nums whitespace-nowrap"
                     >
-                      <Phone className="w-4 h-4 text-light-inverse-primary shrink-0" aria-hidden="true" />
+                      <Phone className="w-3.5 h-3.5 text-light-inverse-primary shrink-0" aria-hidden="true" />
                       <span>{SITE_INFO.phone2Display}</span>
                     </a>
                   </div>
                 </div>
 
-                <p className="hero-enter-delay-2 text-xs sm:text-sm text-on-hero-surface/85 tabular-nums pt-1">
+                <p className="hero-enter-delay-2 text-xs sm:text-[13px] text-on-hero-surface/80 tabular-nums pt-0.5">
                   Hafta içi {SITE_INFO.weekdayHours} · Hafta sonu {SITE_INFO.weekendHours}
                 </p>
               </div>
 
-              {/* Sağ Kolon: Kırpılmamış net ürün görseli */}
-              <div className="lg:col-span-6 hero-enter-delay-1">
-                <div className="w-full aspect-[16/10] lg:aspect-[4/3] rounded-2xl overflow-hidden bg-hero-surface border border-white/15 shadow-2xl shadow-black/30">
+              {/* Sağ Kolon (Mobilde üstte): Geniş ve kırpılmamış ürün görseli */}
+              <div className="order-1 lg:order-2 lg:col-span-7 hero-enter-delay-1">
+                <div className="w-full aspect-[16/9] lg:aspect-[16/10] rounded-2xl overflow-hidden bg-hero-surface border border-white/15 shadow-2xl shadow-black/35">
                   <ImageWithFallback
                     src={SITE_INFO.heroImageUrl}
                     alt="Keskinler Yapı Malzemeleri akülü matkap, vidalama ve avuç taşlama makineleri"
