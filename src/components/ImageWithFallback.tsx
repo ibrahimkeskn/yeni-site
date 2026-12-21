@@ -20,10 +20,15 @@ export type FallbackType =
 
 interface ImageWithFallbackProps {
   src: string;
+  webpSrc?: string;
   alt: string;
   className?: string;
   fallbackClassName?: string;
   loading?: 'eager' | 'lazy';
+  decoding?: 'sync' | 'async' | 'auto';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  width?: number;
+  height?: number;
   theme?: 'light' | 'dark';
   fallbackType?: FallbackType;
   brand?: string;
@@ -48,10 +53,15 @@ function getCategoryIcon(type: FallbackType) {
 
 export function ImageWithFallback({
   src,
+  webpSrc,
   alt,
   className = '',
   fallbackClassName = '',
   loading = 'eager',
+  decoding = 'sync',
+  fetchPriority,
+  width,
+  height,
   theme = 'light',
   fallbackType = 'product',
   brand,
@@ -146,12 +156,15 @@ export function ImageWithFallback({
   const effectiveSrc =
     retryCount > 0 ? `${src}${src.includes('?') ? '&' : '?'}r=${retryCount}` : src;
 
-  return (
+  const imgElement = (
     <img
       src={effectiveSrc}
       alt={alt}
       loading={loading}
-      decoding="sync"
+      decoding={decoding}
+      fetchPriority={fetchPriority}
+      width={width}
+      height={height}
       onError={() => {
         if (retryCount < 1 && src) {
           window.setTimeout(() => setRetryCount((c) => c + 1), 600);
@@ -162,4 +175,15 @@ export function ImageWithFallback({
       className={className}
     />
   );
+
+  if (webpSrc && retryCount === 0) {
+    return (
+      <picture className="contents">
+        <source srcSet={webpSrc} type="image/webp" />
+        {imgElement}
+      </picture>
+    );
+  }
+
+  return imgElement;
 }

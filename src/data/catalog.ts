@@ -11,8 +11,16 @@ export interface ProductCategory {
   title: string;
   description: string;
   coverImage: string;
+  coverImageWebp?: string;
+  coverImageAlt: string;
   brands: string[];
   products: ProductItem[];
+}
+
+export interface BrandDetail {
+  name: string;
+  category: string;
+  summary: string;
 }
 
 export const SITE_INFO = {
@@ -35,8 +43,13 @@ export const SITE_INFO = {
   mapsDirectionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Sakarya+Erenler+%C3%87ayba%C5%9F%C4%B1+Yenik%C3%B6y+Mahallesi+Fatih+Sultan+Mehmet+Caddesi+No+117",
   mapsEmbedUrl: "https://maps.google.com/maps?q=Sakarya%20Erenler%20%C3%87ayba%C5%9F%C4%B1%20Yenik%C3%B6y%20Mahallesi%20Fatih%20Sultan%20Mehmet%20Caddesi%20No%3A117&t=&z=16&ie=UTF8&iwloc=&output=embed",
   logoUrl: "/images/keskinler-logo.png",
+  logoAlt: "Keskinler Yapı Malzemeleri Sakarya Erenler logosu",
   heroImageUrl: "/images/hero-tools.png",
+  heroImageWebp: "/images/hero-tools.webp",
+  heroImageAlt: "Keskinler Yapı Malzemeleri Sakarya Erenler mağazasında akülü matkap, vidalama ve avuç taşlama makineleri",
   whyUsImageUrl: "/images/neden-biz.png",
+  whyUsImageWebp: "/images/neden-biz.webp",
+  whyUsImageAlt: "Erenler nalbur Keskinler Yapı Malzemeleri el aletleri, matkap ve iş güvenliği ekipmanları",
 } as const;
 
 export const CATEGORIES: ProductCategory[] = [
@@ -44,12 +57,14 @@ export const CATEGORIES: ProductCategory[] = [
     "id": "el-aletleri",
     "title": "El Aletleri",
     "coverImage": "/images/el-aletleri-kapak-hd.jpg",
+    "coverImageWebp": "/images/cover-el-aletleri.webp",
+    "coverImageAlt": "İzeltaş, Knipex, MGA ve Meşem el aletleri çeşitleri - Keskinler Yapı Malzemeleri Erenler",
     "brands": [
       "İzeltaş",
       "MGA",
       "Knipex",
       "Yakar",
-      "Mesem",
+      "Meşem",
       "ThreeStar"
     ],
     "products": [
@@ -250,12 +265,14 @@ export const CATEGORIES: ProductCategory[] = [
         "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Me%C5%9Fem%20Boru%20Kesme%20Makas%C4%B1%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       }
     ],
-    "description": "İzeltaş, Knipex, MGA, Yakar, Meşem ve ThreeStar profesyonel el aletleri."
+    "description": "Ustalar ve ev kullanıcıları için kombine ve iki ağız anahtar, tornavida, pense, kargaburun, yan keski, kurbağacık, betoncu kerpeteni ve boru kesme makası çeşitleri."
   },
   {
     "id": "elektrikli-el-aletleri",
     "title": "Elektrikli El Aletleri",
     "coverImage": "/images/img-2026-12-18-121041.png",
+    "coverImageWebp": "/images/cover-elektrikli-el-aletleri.webp",
+    "coverImageAlt": "Bosch ve SGS darbeli matkap, kırıcı delici ve avuç taşlama makineleri - Sakarya Erenler",
     "brands": [
       "Bosch",
       "SGS"
@@ -311,12 +328,14 @@ export const CATEGORIES: ProductCategory[] = [
         "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Bosch%20GBH%202-26%20DRE%20K%C4%B1r%C4%B1c%C4%B1%20Delici%20hakk%C4%B1nda%20fiyat%20alabilir%20miyim%3F"
       }
     ],
-    "description": "Bosch ve SGS darbeli matkap, kırıcı delici ve avuç taşlama makineleri."
+    "description": "İnşaat, tadilat ve montaj işlerinde dayanıklı Bosch ve SGS darbeli matkap, kırıcı delici, avuç taşlama ve büyük taşlama makineleri."
   },
   {
     "id": "elektrik-malzemeleri",
     "title": "Elektrik Malzemeleri",
     "coverImage": "/images/img-2026-12-18-122525.png",
+    "coverImageWebp": "/images/cover-elektrik-malzemeleri.webp",
+    "coverImageAlt": "Viko priz ve sigorta, Cata LED ampul ve Far topraklı fiş çeşitleri - Keskinler Yapı Malzemeleri",
     "brands": [
       "Viko",
       "Far",
@@ -373,12 +392,14 @@ export const CATEGORIES: ProductCategory[] = [
         "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Viko%20Tekli%20S%C4%B1va%20%C3%9Cst%C3%BC%20Sigorta%20Kutusu%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       }
     ],
-    "description": "Viko priz, otomatik sigorta ve sigorta kutuları, Cata LED aydınlatma ve fiş çeşitleri."
+    "description": "Ev, iş yeri ve şantiye tesisatları için Viko topraklı ve IP54 nemliyer priz, otomatik sigorta, sigorta kutusu, Cata LED ampul ve topraklı fiş çeşitleri."
   },
   {
     "id": "yapistirici-kimyasallar",
     "title": "Yapıştırıcı & Kimyasallar",
     "coverImage": "/images/img-2026-12-19-142941.png",
+    "coverImageWebp": "/images/cover-yapistirici-kimyasallar.webp",
+    "coverImageAlt": "Dayson, Soudal, Bostik, Akfix, Daystar, Tomax ve NP1 mastik, silikon ve kimyasal dübel ürünleri",
     "brands": [
       "Dayson",
       "Daystar",
@@ -446,9 +467,106 @@ export const CATEGORIES: ProductCategory[] = [
         "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Tomax%20TMX-1311%20Kimyasal%20D%C3%BCbel%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       }
     ],
-    "description": "Dayson, Daystar, Soudal, Bostik, Akfix, Tomax ve NP1 mastik, silikon, köpük ve kimyasal dübel."
+    "description": "Yalıtım, derz dolgu ve montaj için mastik, sanitary silikon, poliüretan köpük, high tack ve MDF hızlı yapıştırıcı ile kimyasal dübel çeşitleri."
   }
 ];
+
+export const BRAND_DETAILS: BrandDetail[] = [
+  {
+    name: "İzeltaş",
+    category: "El Aletleri",
+    summary: "Kombine ve iki ağız anahtarlar, ergonomik tornavidalar, penseler, kurbağacık, kontrol kalemi ve kerpetenler."
+  },
+  {
+    name: "Knipex",
+    category: "El Aletleri",
+    summary: "Hassas işçilik ve uzun ömürlü kullanım sunan Alman üretimi betoncu kerpeteni."
+  },
+  {
+    name: "MGA",
+    category: "El Aletleri",
+    summary: "Somun ve cıvata sıkma işlerine yönelik 7 mm – 12 mm arası lokmalı tornavida seçenekleri."
+  },
+  {
+    name: "Yakar",
+    category: "El Aletleri",
+    summary: "Şantiye ve demir bağlama işlerinde tercih edilen dayanıklı betoncu kerpeteni."
+  },
+  {
+    name: "Meşem",
+    category: "El Aletleri",
+    summary: "Tesisat ve montaj uygulamalarında pratik kesim sağlayan boru kesme makası."
+  },
+  {
+    name: "ThreeStar",
+    category: "El Aletleri",
+    summary: "Farklı ölçü seçenekleriyle günlük bakım ve tamirat için düz ve yıldız tornavidalar."
+  },
+  {
+    name: "Bosch",
+    category: "Elektrikli El Aletleri",
+    summary: "GSB darbeli matkap, GBH kırıcı delici ve GWS avuç taşlama ile büyük taşlama makineleri."
+  },
+  {
+    name: "SGS",
+    category: "Elektrikli El Aletleri",
+    summary: "Atölye ve tadilat işleri için uygun fiyatlı SGS Plus darbeli matkap çözümü."
+  },
+  {
+    name: "Viko",
+    category: "Elektrik Malzemeleri",
+    summary: "Topraklı ve IP54 nemliyer prizler, dişi fiş, otomatik sigorta ve sıva üstü sigorta kutuları."
+  },
+  {
+    name: "Far",
+    category: "Elektrik Malzemeleri",
+    summary: "Güvenli elektrik bağlantısı için dayanıklı topraklı erkek fiş."
+  },
+  {
+    name: "Cata",
+    category: "Elektrik Malzemeleri",
+    summary: "İç mekan ve geniş alan aydınlatmaları için yüksek güçlü 45W beyaz LED ampul."
+  },
+  {
+    name: "Dayson",
+    category: "Yapıştırıcı & Kimyasallar",
+    summary: "Yüksek yapışma ve esneklik sağlayan ekstra profesyonel poliüretan sızdırmazlık mastiği."
+  },
+  {
+    name: "Soudal",
+    category: "Yapıştırıcı & Kimyasallar",
+    summary: "Islak hacimler için sanitary silikon ve boyanabilir Acryrub akrilik mastik."
+  },
+  {
+    name: "NP1",
+    category: "Yapıştırıcı & Kimyasallar",
+    summary: "İç ve dış cephe derzlerinde esnek dolgu sağlayan Elastic MS inşaat mastiği."
+  },
+  {
+    name: "Bostik",
+    category: "Yapıştırıcı & Kimyasallar",
+    summary: "Ağır ve hızlı montaj uygulamaları için Çekobond 007 High Tack yapıştırıcı."
+  },
+  {
+    name: "Daystar",
+    category: "Yapıştırıcı & Kimyasallar",
+    summary: "Kapı, pencere ve boşluk yalıtımında kullanılan 600 gr genel amaçlı poliüretan köpük."
+  },
+  {
+    name: "Akfix",
+    category: "Yapıştırıcı & Kimyasallar",
+    summary: "Ahşap, MDF ve hızlı tamirat işleri için 705 hızlı yapıştırıcı (MDF kit)."
+  },
+  {
+    name: "Tomax",
+    category: "Yapıştırıcı & Kimyasallar",
+    summary: "Beton ve tuğla yüzeylerde yüksek taşıma gücü sağlayan TMX-1311 kimyasal dübel."
+  }
+];
+
+export function getProductImageAlt(product: ProductItem, categoryTitle: string): string {
+  return `${product.title} - ${product.brand} ${categoryTitle} | Keskinler Yapı Malzemeleri`;
+}
 
 export function normalizeTurkish(str: string): string {
   return (str || "")

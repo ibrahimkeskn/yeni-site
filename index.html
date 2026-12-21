@@ -6,19 +6,30 @@
     <title>KESKİNLER YAPI MALZEMELERİ | Sakarya Erenler Nalbur</title>
     <meta
       name="description"
-      content="Sakarya Erenler'de KESKİNLER YAPI MALZEMELERİ. Hırdavat, el aletleri ve yapı malzemeleri için ürünlerimizi keşfedin."
+      content="Sakarya Erenler'de KESKİNLER YAPI MALZEMELERİ. Nalbur, hırdavat, el aletleri, elektrik ve yapı malzemeleri için ürünlerimizi keşfedin."
     />
     <meta
       name="keywords"
-      content="Keskinler Yapı Malzemeleri, Erenler nalbur, Sakarya yapı market, hırdavat, el aletleri, İzeltaş, Bosch, Viko, Dayson, Çaybaşı Yeniköy"
+      content="Keskinler Yapı Malzemeleri, Erenler nalbur, Sakarya nalbur, Sakarya hırdavat, yapı malzemeleri Sakarya, el aletleri, elektrik malzemeleri, yapı kimyasalları, İzeltaş, Bosch, Knipex, Viko, Dayson, Soudal, Çaybaşı Yeniköy"
     />
     <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="TR-54" />
+    <meta name="geo.placename" content="Erenler, Sakarya" />
     <meta name="theme-color" content="#0B1C30" />
     <link rel="canonical" href="https://www.xn--keskinleryapmalzemeleri-zqd.com/" />
 
     <!-- Favicon / Sekme Simgesi -->
     <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
     <link rel="apple-touch-icon" href="/images/keskinler-logo.png" />
+
+    <!-- Mobil LCP Ön Yükleme -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero-tools.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
 
     <!-- OpenGraph / WhatsApp & Sosyal Medya Paylaşım Kartı -->
     <meta property="og:type" content="website" />
@@ -31,15 +42,16 @@
     />
     <meta
       property="og:description"
-      content="Sakarya Erenler'de KESKİNLER YAPI MALZEMELERİ. Hırdavat, el aletleri ve yapı malzemeleri için ürünlerimizi keşfedin."
+      content="Sakarya Erenler'de KESKİNLER YAPI MALZEMELERİ. Nalbur, hırdavat, el aletleri, elektrik ve yapı malzemeleri için ürünlerimizi keşfedin."
     />
     <meta
       property="og:image"
       content="https://www.xn--keskinleryapmalzemeleri-zqd.com/images/hero-tools.png"
     />
-    <meta property="og:image:alt" content="KESKİNLER YAPI MALZEMELERİ - Erenler, Sakarya" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="KESKİNLER YAPI MALZEMELERİ - Erenler, Sakarya nalbur ve hırdavat mağazası" />
+    <meta property="og:image:width" content="1383" />
+    <meta property="og:image:height" content="748" />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -49,11 +61,15 @@
     />
     <meta
       name="twitter:description"
-      content="Sakarya Erenler'de KESKİNLER YAPI MALZEMELERİ. Hırdavat, el aletleri ve yapı malzemeleri için ürünlerimizi keşfedin."
+      content="Sakarya Erenler'de KESKİNLER YAPI MALZEMELERİ. Nalbur, hırdavat, el aletleri, elektrik ve yapı malzemeleri için ürünlerimizi keşfedin."
     />
     <meta
       name="twitter:image"
       content="https://www.xn--keskinleryapmalzemeleri-zqd.com/images/hero-tools.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="KESKİNLER YAPI MALZEMELERİ - Erenler, Sakarya"
     />
 
     <!-- Google Fonts (Design Typography) -->
@@ -64,37 +80,129 @@
       rel="stylesheet"
     />
 
-    <!-- Schema.org Yapısal Veri (LocalBusiness / HardwareStore) -->
+    <!-- Schema.org Yapısal Veri (WebSite + LocalBusiness / HardwareStore) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": ["LocalBusiness", "HardwareStore"],
-        "name": "KESKİNLER YAPI MALZEMELERİ",
-        "description": "Sakarya Erenler'de KESKİNLER YAPI MALZEMELERİ. Hırdavat, el aletleri ve yapı malzemeleri için ürünlerimizi keşfedin.",
-        "url": "https://www.xn--keskinleryapmalzemeleri-zqd.com/",
-        "image": "https://www.xn--keskinleryapmalzemeleri-zqd.com/images/hero-tools.png",
-        "logo": "https://www.xn--keskinleryapmalzemeleri-zqd.com/images/keskinler-logo.png",
-        "telephone": ["+905445305453", "+905344360553"],
-        "email": "bilgi@keskinleryapimalzemeleri.com",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Çaybaşı Yeniköy Mahallesi, Fatih Sultan Mehmet Caddesi No:117",
-          "addressLocality": "Erenler",
-          "addressRegion": "Sakarya",
-          "addressCountry": "TR"
-        },
-        "openingHoursSpecification": [
+        "@graph": [
           {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            "opens": "07:00",
-            "closes": "19:30"
+            "@type": "WebSite",
+            "@id": "https://www.xn--keskinleryapmalzemeleri-zqd.com/#website",
+            "url": "https://www.xn--keskinleryapmalzemeleri-zqd.com/",
+            "name": "KESKİNLER YAPI MALZEMELERİ",
+            "inLanguage": "tr-TR",
+            "publisher": {
+              "@id": "https://www.xn--keskinleryapmalzemeleri-zqd.com/#business"
+            }
           },
           {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Saturday", "Sunday"],
-            "opens": "07:00",
-            "closes": "19:00"
+            "@type": ["LocalBusiness", "HardwareStore"],
+            "@id": "https://www.xn--keskinleryapmalzemeleri-zqd.com/#business",
+            "name": "KESKİNLER YAPI MALZEMELERİ",
+            "alternateName": "Keskinler Yapı",
+            "description": "Sakarya Erenler'de nalbur, hırdavat, el aletleri, elektrikli makineler, elektrik malzemeleri ve yapı kimyasalları sunan KESKİNLER YAPI MALZEMELERİ.",
+            "url": "https://www.xn--keskinleryapmalzemeleri-zqd.com/",
+            "image": [
+              "https://www.xn--keskinleryapmalzemeleri-zqd.com/images/hero-tools.png",
+              "https://www.xn--keskinleryapmalzemeleri-zqd.com/images/neden-biz.png"
+            ],
+            "logo": "https://www.xn--keskinleryapmalzemeleri-zqd.com/images/keskinler-logo.png",
+            "telephone": ["+905445305453", "+905344360553"],
+            "email": "bilgi@keskinleryapimalzemeleri.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Çaybaşı Yeniköy Mahallesi, Fatih Sultan Mehmet Caddesi No:117",
+              "addressLocality": "Erenler",
+              "addressRegion": "Sakarya",
+              "addressCountry": "TR"
+            },
+            "areaServed": [
+              {
+                "@type": "AdministrativeArea",
+                "name": "Erenler"
+              },
+              {
+                "@type": "City",
+                "name": "Sakarya"
+              }
+            ],
+            "hasMap": "https://www.google.com/maps/dir/?api=1&destination=Sakarya+Erenler+%C3%87ayba%C5%9F%C4%B1+Yenik%C3%B6y+Mahallesi+Fatih+Sultan+Mehmet+Caddesi+No+117",
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+905445305453",
+                "contactType": "customer service",
+                "availableLanguage": "tr",
+                "areaServed": "TR"
+              },
+              {
+                "@type": "ContactPoint",
+                "telephone": "+905344360553",
+                "contactType": "customer service",
+                "availableLanguage": "tr",
+                "areaServed": "TR"
+              }
+            ],
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "07:00",
+                "closes": "19:30"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Saturday", "Sunday"],
+                "opens": "07:00",
+                "closes": "19:00"
+              }
+            ],
+            "brand": [
+              { "@type": "Brand", "name": "İzeltaş" },
+              { "@type": "Brand", "name": "Knipex" },
+              { "@type": "Brand", "name": "MGA" },
+              { "@type": "Brand", "name": "Yakar" },
+              { "@type": "Brand", "name": "Meşem" },
+              { "@type": "Brand", "name": "ThreeStar" },
+              { "@type": "Brand", "name": "Bosch" },
+              { "@type": "Brand", "name": "SGS" },
+              { "@type": "Brand", "name": "Viko" },
+              { "@type": "Brand", "name": "Far" },
+              { "@type": "Brand", "name": "Cata" },
+              { "@type": "Brand", "name": "Dayson" },
+              { "@type": "Brand", "name": "Soudal" },
+              { "@type": "Brand", "name": "NP1" },
+              { "@type": "Brand", "name": "Bostik" },
+              { "@type": "Brand", "name": "Daystar" },
+              { "@type": "Brand", "name": "Akfix" },
+              { "@type": "Brand", "name": "Tomax" }
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Ürün Grupları",
+              "itemListElement": [
+                {
+                  "@type": "OfferCatalog",
+                  "name": "El Aletleri",
+                  "description": "İzeltaş, Knipex, MGA, Yakar, Meşem ve ThreeStar anahtar, tornavida, pense, kurbağacık, kerpeten ve boru kesme makası çeşitleri."
+                },
+                {
+                  "@type": "OfferCatalog",
+                  "name": "Elektrikli El Aletleri",
+                  "description": "Bosch ve SGS darbeli matkap, kırıcı delici, avuç taşlama ve büyük taşlama makineleri."
+                },
+                {
+                  "@type": "OfferCatalog",
+                  "name": "Elektrik Malzemeleri",
+                  "description": "Viko priz, IP54 nemliyer priz, otomatik sigorta, sigorta kutusu, Cata LED ampul ve Far topraklı fiş çeşitleri."
+                },
+                {
+                  "@type": "OfferCatalog",
+                  "name": "Yapıştırıcı & Kimyasallar",
+                  "description": "Dayson, Soudal, NP1, Bostik, Daystar, Akfix ve Tomax mastik, silikon, köpük, hızlı yapıştırıcı ve kimyasal dübel ürünleri."
+                }
+              ]
+            }
           }
         ]
       }

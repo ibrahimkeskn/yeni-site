@@ -46,8 +46,11 @@ export function Header({ onNavigate }: HeaderProps) {
         >
           <ImageWithFallback
             src={SITE_INFO.logoUrl}
-            alt="Keskinler Yapı Malzemeleri Logo"
+            alt={SITE_INFO.logoAlt}
             loading="eager"
+            decoding="sync"
+            width={40}
+            height={40}
             fallbackType="logo"
             className="w-10 h-10 rounded-lg object-contain bg-white shrink-0"
           />

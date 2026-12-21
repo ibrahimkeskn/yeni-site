@@ -80,7 +80,7 @@ export default function App() {
                 </h1>
 
                 <p className="hero-enter-delay-1 text-[15px] sm:text-base text-on-hero-surface leading-relaxed max-w-md text-pretty">
-                  Kaliteli ürün, uygun fiyat ve güvenilir hizmet. İhtiyacınız olan ürünleri seçkin markalarla buluşturuyoruz.
+                  Sakarya Erenler&apos;de nalbur ve hırdavat ihtiyaçlarınız için kaliteli el aletleri, elektrikli makineler, elektrik malzemeleri ve yapı kimyasallarını seçkin markalarla sunuyoruz.
                 </p>
 
                 <div className="hero-enter-delay-2 flex flex-col gap-2.5 pt-1">
@@ -122,8 +122,13 @@ export default function App() {
                 <div className="relative w-full aspect-[16/9] lg:aspect-[16/10] rounded-2xl overflow-hidden bg-hero-dark border border-white/15 shadow-2xl shadow-black/45">
                   <ImageWithFallback
                     src={SITE_INFO.heroImageUrl}
-                    alt="Keskinler Yapı Malzemeleri akülü matkap, vidalama ve avuç taşlama makineleri"
+                    webpSrc={SITE_INFO.heroImageWebp}
+                    alt={SITE_INFO.heroImageAlt}
                     loading="eager"
+                    decoding="sync"
+                    fetchPriority="high"
+                    width={1383}
+                    height={748}
                     fallbackType="hero"
                     className="absolute inset-0 w-full h-full object-cover object-right"
                     fallbackClassName="absolute inset-0 w-full h-full rounded-2xl"
@@ -148,7 +153,7 @@ export default function App() {
                 Hizmetlerimiz ve Ürün Gruplarımız
               </h2>
               <p className="text-[15px] sm:text-base text-light-on-surface-variant text-pretty">
-                İhtiyacınız olan ürün grubunu seçip ürünleri inceleyebilir veya WhatsApp üzerinden hemen fiyat sorabilirsiniz.
+                Erenler ve Sakarya genelindeki tadilat, tesisat ve şantiye işleri için ürün grubunu seçip çeşitleri inceleyebilir, WhatsApp üzerinden hemen fiyat sorabilirsiniz.
               </p>
             </div>
 
@@ -168,8 +173,10 @@ export default function App() {
                       <div className="relative w-full aspect-[16/10] bg-white">
                         <ImageWithFallback
                           src={category.coverImage}
-                          alt={category.title}
+                          webpSrc={category.coverImageWebp}
+                          alt={category.coverImageAlt}
                           loading="eager"
+                          decoding="async"
                           fallbackType={category.id as 'el-aletleri' | 'elektrikli-el-aletleri' | 'elektrik-malzemeleri' | 'yapistirici-kimyasallar'}
                           className="absolute inset-0 w-full h-full object-contain p-3"
                           fallbackClassName="absolute inset-0 w-full h-full rounded-lg"
@@ -177,11 +184,14 @@ export default function App() {
                       </div>
                     </button>
 
-                    <div className="p-5 flex flex-col gap-2.5">
+                    <div className="p-5 flex flex-col gap-2">
                       <h3 className="font-headline font-bold text-lg text-hero-dark">
                         {category.title}
                       </h3>
-                      <p className="text-sm text-light-on-surface-variant leading-relaxed">
+                      <p className="text-[13px] text-light-on-surface-variant leading-relaxed">
+                        {category.description}
+                      </p>
+                      <p className="text-xs font-semibold text-brand-gold/90 pt-0.5 leading-relaxed">
                         {category.brands.join(' · ')}
                       </p>
                     </div>
@@ -225,8 +235,12 @@ export default function App() {
                 <div className="relative w-full aspect-[3/2] lg:aspect-[4/3] rounded-xl overflow-hidden bg-hero-dark border border-white/15 shadow-xl shadow-black/25">
                   <ImageWithFallback
                     src={SITE_INFO.whyUsImageUrl}
-                    alt="Keskinler Yapı Malzemeleri el aletleri, akülü matkap ve iş güvenliği ekipmanları"
+                    webpSrc={SITE_INFO.whyUsImageWebp}
+                    alt={SITE_INFO.whyUsImageAlt}
                     loading="eager"
+                    decoding="async"
+                    width={1190}
+                    height={789}
                     fallbackType="why-us"
                     className="absolute inset-0 w-full h-full object-cover object-center"
                     fallbackClassName="absolute inset-0 w-full h-full rounded-xl"
@@ -235,13 +249,16 @@ export default function App() {
               </div>
 
               <div className="lg:col-span-7 flex flex-col justify-center gap-6">
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-2.5">
                   <span className="text-xs font-semibold tracking-wider text-light-inverse-primary uppercase">
                     Neden Biz?
                   </span>
                   <h2 className="font-headline font-bold text-3xl sm:text-4xl text-white text-balance tracking-tight">
                     Keskinler Yapı Malzemeleri
                   </h2>
+                  <p className="text-[15px] text-on-hero-surface leading-relaxed max-w-2xl text-pretty pt-1">
+                    Erenler nalbur ve Sakarya hırdavat arayışınızda Çaybaşı Yeniköy Mahallesi&apos;ndeki mağazamızla ustaların, şantiyelerin ve ev kullanıcılarının yanındayız. Yapı malzemeleri Sakarya genelinde doğru ürün ve hızlı bilgi desteği arayan herkese Pazar günü dahil hizmet veriyoruz.
+                  </p>
                 </div>
 
                 <div className="flex flex-col divide-y divide-white/20 border-y border-white/20">
@@ -307,6 +324,9 @@ export default function App() {
               <h2 className="font-headline font-bold text-3xl sm:text-4xl text-white text-balance tracking-tight">
                 Adres, Çalışma Saatleri ve Harita
               </h2>
+              <p className="text-[15px] text-on-hero-surface leading-relaxed text-pretty pt-1">
+                Sakarya nalbur ve yapı malzemeleri ihtiyaçlarınız için Erenler Çaybaşı Yeniköy&apos;deki mağazamızı ziyaret edebilir, telefon veya WhatsApp üzerinden güncel stok bilgisi alabilirsiniz.
+              </p>
             </div>
 
             <div className="grid lg:grid-cols-12 gap-8 items-stretch">
@@ -318,9 +338,9 @@ export default function App() {
                       <MapPin className="w-4 h-4 text-light-inverse-primary shrink-0" aria-hidden="true" />
                       <span>Açık Adres</span>
                     </div>
-                    <p className="text-[16px] text-white leading-relaxed">
+                    <address className="not-italic text-[16px] text-white leading-relaxed">
                       {SITE_INFO.address}
-                    </p>
+                    </address>
                   </div>
 
                   <div className="flex flex-col gap-2 border-b border-white/15 pb-5">
@@ -369,6 +389,12 @@ export default function App() {
                     >
                       <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
                       <span>WhatsApp: {SITE_INFO.phone1Display}</span>
+                    </a>
+                    <a
+                      href={`mailto:${SITE_INFO.email}`}
+                      className="text-sm text-on-hero-surface hover:text-white hover:underline underline-offset-4 transition-colors text-center sm:text-left pt-0.5 break-all"
+                    >
+                      {SITE_INFO.email}
                     </a>
                   </div>
                 </div>
@@ -419,7 +445,10 @@ export default function App() {
             <div className="flex items-center gap-2.5">
               <ImageWithFallback
                 src={SITE_INFO.logoUrl}
-                alt="Keskinler Yapı Malzemeleri Logo"
+                alt={SITE_INFO.logoAlt}
+                width={36}
+                height={36}
+                decoding="async"
                 fallbackType="logo"
                 className="w-9 h-9 rounded-lg object-contain bg-white p-0.5 shrink-0"
               />
@@ -427,24 +456,35 @@ export default function App() {
                 {SITE_INFO.name}
               </span>
             </div>
-            <p className="text-sm text-light-on-surface-variant">
-              {SITE_INFO.shortAddress}
+            <p className="text-sm font-medium text-brand-gold">
+              Erenler / Sakarya · Nalbur, Hırdavat ve Yapı Malzemeleri
             </p>
+            <address className="not-italic text-sm text-light-on-surface-variant">
+              {SITE_INFO.shortAddress}
+            </address>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-mono font-semibold text-hero-dark tabular-nums">
+          <div className="flex flex-col md:items-end gap-2">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-mono font-semibold text-hero-dark tabular-nums">
+              <a
+                href={SITE_INFO.phone1Href}
+                className="hover:text-brand-gold hover:underline underline-offset-4 transition-colors"
+              >
+                {SITE_INFO.phone1Display}
+              </a>
+              <span className="text-light-outline" aria-hidden="true">·</span>
+              <a
+                href={SITE_INFO.phone2Href}
+                className="hover:text-brand-gold hover:underline underline-offset-4 transition-colors"
+              >
+                {SITE_INFO.phone2Display}
+              </a>
+            </div>
             <a
-              href={SITE_INFO.phone1Href}
-              className="hover:text-brand-gold hover:underline underline-offset-4 transition-colors"
+              href={`mailto:${SITE_INFO.email}`}
+              className="text-sm text-light-on-surface-variant hover:text-hero-dark hover:underline underline-offset-4 transition-colors"
             >
-              {SITE_INFO.phone1Display}
-            </a>
-            <span className="text-light-outline" aria-hidden="true">·</span>
-            <a
-              href={SITE_INFO.phone2Href}
-              className="hover:text-brand-gold hover:underline underline-offset-4 transition-colors"
-            >
-              {SITE_INFO.phone2Display}
+              {SITE_INFO.email}
             </a>
           </div>
         </div>

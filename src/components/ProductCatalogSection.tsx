@@ -11,8 +11,10 @@ import {
   X,
 } from 'lucide-react';
 import {
+  BRAND_DETAILS,
   CATEGORIES,
   SITE_INFO,
+  getProductImageAlt,
   normalizeTurkish,
   type ProductCategory,
   type ProductItem,
@@ -245,8 +247,10 @@ export function ProductCatalogSection({
                     <div className="relative w-full sm:w-44 aspect-[16/10] shrink-0 rounded-lg bg-light-surface-container-low/60 overflow-hidden">
                       <ImageWithFallback
                         src={cat.coverImage}
-                        alt={cat.title}
+                        webpSrc={cat.coverImageWebp}
+                        alt={cat.coverImageAlt}
                         loading="eager"
+                        decoding="async"
                         fallbackType={cat.id as 'el-aletleri' | 'elektrikli-el-aletleri' | 'elektrik-malzemeleri' | 'yapistirici-kimyasallar'}
                         className="absolute inset-0 w-full h-full object-contain p-2"
                         fallbackClassName="absolute inset-0 w-full h-full rounded-md"
@@ -262,7 +266,10 @@ export function ProductCatalogSection({
                           {cat.products.length} ürün
                         </span>
                       </div>
-                      <p className="text-sm text-light-on-surface-variant">
+                      <p className="text-sm text-light-on-surface-variant leading-relaxed text-pretty">
+                        {cat.description}
+                      </p>
+                      <p className="text-xs font-semibold text-brand-gold/90">
                         {cat.brands.join(' · ')}
                       </p>
                       <div className="pt-2">
@@ -298,6 +305,41 @@ export function ProductCatalogSection({
             })}
           </div>
         )}
+        {/* Mağazamızdaki Markalar */}
+        <div className="pt-8 border-t border-light-outline-variant flex flex-col gap-6">
+          <div className="flex flex-col gap-1.5 max-w-2xl">
+            <span className="text-xs font-semibold tracking-wider text-brand-gold uppercase">
+              Seçkin Markalar
+            </span>
+            <h3 className="font-headline font-bold text-2xl sm:text-[26px] text-hero-dark tracking-tight">
+              Mağazamızdaki Markalar
+            </h3>
+            <p className="text-sm sm:text-[15px] text-light-on-surface-variant leading-relaxed text-pretty">
+              Erenler ve Sakarya&apos;daki ustalar, işletmeler ve ev kullanıcıları için el aletleri, elektrikli makineler, elektrik tesisatı ve yapı kimyasallarında güvenilir markaları bir araya getiriyoruz.
+            </p>
+          </div>
+
+          <dl className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
+            {BRAND_DETAILS.map((brand) => (
+              <div
+                key={brand.name}
+                className="flex flex-col gap-1 pt-3.5 border-t border-light-outline-variant/70"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <dt className="font-headline font-bold text-[15px] text-hero-dark">
+                    {brand.name}
+                  </dt>
+                  <span className="text-[11px] font-semibold text-brand-gold/90 whitespace-nowrap">
+                    {brand.category}
+                  </span>
+                </div>
+                <dd className="text-[13px] text-light-on-surface-variant leading-relaxed">
+                  {brand.summary}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
 
       {/* Product Detail Modal */}
@@ -331,8 +373,10 @@ export function ProductCatalogSection({
               <div className="relative w-full aspect-square rounded-xl border border-light-outline-variant bg-white overflow-hidden">
                 <ImageWithFallback
                   src={selected.product.image}
-                  alt={selected.product.title}
+                  alt={getProductImageAlt(selected.product, selected.categoryTitle)}
                   loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
                   fallbackType={(CATEGORIES.find((c) => c.title === selected.categoryTitle)?.id || 'product') as 'el-aletleri' | 'elektrikli-el-aletleri' | 'elektrik-malzemeleri' | 'yapistirici-kimyasallar' | 'product'}
                   brand={selected.product.brand}
                   className="absolute inset-0 w-full h-full object-contain p-4"
@@ -405,7 +449,7 @@ interface ProductCardProps {
   onSelect: () => void;
 }
 
-function ProductCard({ product, categoryId, onSelect }: ProductCardProps) {
+function ProductCard({ product, categoryTitle, categoryId, onSelect }: ProductCardProps) {
   return (
     <div
       role="button"
@@ -422,8 +466,10 @@ function ProductCard({ product, categoryId, onSelect }: ProductCardProps) {
       <div className="relative w-full aspect-square bg-white border-b border-light-outline-variant/60 overflow-hidden">
         <ImageWithFallback
           src={product.image}
-          alt={product.title}
+          alt={getProductImageAlt(product, categoryTitle)}
           loading="eager"
+          decoding="async"
+          fetchPriority="low"
           fallbackType={categoryId as 'el-aletleri' | 'elektrikli-el-aletleri' | 'elektrik-malzemeleri' | 'yapistirici-kimyasallar' | 'product'}
           brand={product.brand}
           className="absolute inset-0 w-full h-full object-contain p-3"
