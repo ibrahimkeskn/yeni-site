@@ -35,8 +35,8 @@ export const SITE_INFO = {
   mapsDirectionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Sakarya+Erenler+%C3%87ayba%C5%9F%C4%B1+Yenik%C3%B6y+Mahallesi+Fatih+Sultan+Mehmet+Caddesi+No+117",
   mapsEmbedUrl: "https://maps.google.com/maps?q=Sakarya%20Erenler%20%C3%87ayba%C5%9F%C4%B1%20Yenik%C3%B6y%20Mahallesi%20Fatih%20Sultan%20Mehmet%20Caddesi%20No%3A117&t=&z=16&ie=UTF8&iwloc=&output=embed",
   logoUrl: "/images/keskinler-logo.png",
-  heroImageUrl: "/images/img-2026-12-18-121041.png",
-  whyUsImageUrl: "/images/img-2026-12-19-142941.png",
+  heroImageUrl: "/images/hero-tools.png",
+  whyUsImageUrl: "/images/neden-biz.png",
 } as const;
 
 export const CATEGORIES: ProductCategory[] = [
@@ -326,54 +326,54 @@ export const CATEGORIES: ProductCategory[] = [
       {
         "id": "elektrik-malzemeleri-1",
         "image": "/images/img-2026-12-18-121543.png",
-        "title": "Viko Carmen Topraklı Priz",
+        "title": "Viko Topraklı Priz",
         "brand": "Viko",
-        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Viko%20Carmen%20Toprakl%C4%B1%20Priz%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
+        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Viko%20Toprakl%C4%B1%20Priz%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       },
       {
         "id": "elektrik-malzemeleri-2",
         "image": "/images/img-2026-12-18-121645.png",
-        "title": "Viko Carmen Komütatör Anahtar",
+        "title": "Viko IP54 Nemliyer Topraklı Priz",
         "brand": "Viko",
-        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Viko%20Carmen%20Kom%C3%BCtat%C3%B6r%20Anahtar%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
+        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Viko%20IP54%20Nemliyer%20Toprakl%C4%B1%20Priz%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       },
       {
         "id": "elektrik-malzemeleri-3",
         "image": "/images/img-2026-12-18-121723.png",
-        "title": "Viko Tekli Sigorta Kutusu",
-        "brand": "Viko",
-        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Viko%20Tekli%20Sigorta%20Kutusu%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
+        "title": "Topraklı Erkek Fiş",
+        "brand": "Far",
+        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Toprakl%C4%B1%20Erkek%20Fi%C5%9F%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       },
       {
         "id": "elektrik-malzemeleri-4",
         "image": "/images/img-2026-12-18-121826.png",
-        "title": "Viko Otomat 25A C25",
+        "title": "Viko Topraklı Dişi Fiş",
         "brand": "Viko",
-        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Viko%20Otomat%2025A%20C25%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
+        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Viko%20Toprakl%C4%B1%20Di%C5%9Fi%20Fi%C5%9F%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       },
       {
         "id": "elektrik-malzemeleri-5",
         "image": "/images/img-2026-12-18-121944.png",
-        "title": "Cata 9W Led Ampul",
+        "title": "Cata CT-4242 45W LED Ampul (Beyaz)",
         "brand": "Cata",
-        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Cata%209W%20Led%20Ampul%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
+        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Cata%20CT-4242%2045W%20LED%20Ampul%20(Beyaz)%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       },
       {
         "id": "elektrik-malzemeleri-6",
         "image": "/images/img-2026-12-18-122038.png",
-        "title": "Far Erkek Fiş",
-        "brand": "Far",
-        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Far%20Erkek%20Fi%C5%9F%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
+        "title": "Viko Otomatik Sigorta",
+        "brand": "Viko",
+        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Viko%20Otomatik%20Sigorta%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       },
       {
         "id": "elektrik-malzemeleri-7",
         "image": "/images/img-2026-12-18-122113.png",
-        "title": "Far Trifaze Erkek Fiş 32A",
-        "brand": "Far",
-        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Far%20Trifaze%20Erkek%20Fi%C5%9F%2032A%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
+        "title": "Viko Tekli Sıva Üstü Sigorta Kutusu",
+        "brand": "Viko",
+        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Viko%20Tekli%20S%C4%B1va%20%C3%9Cst%C3%BC%20Sigorta%20Kutusu%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       }
     ],
-    "description": "Viko anahtar ve prizler, Cata LED aydınlatma ve Far sanayi tipi fişler."
+    "description": "Viko priz, otomatik sigorta ve sigorta kutuları, Cata LED aydınlatma ve fiş çeşitleri."
   },
   {
     "id": "yapistirici-kimyasallar",
@@ -381,6 +381,7 @@ export const CATEGORIES: ProductCategory[] = [
     "coverImage": "/images/img-2026-12-19-142941.png",
     "brands": [
       "Dayson",
+      "Daystar",
       "Soudal",
       "Tomax",
       "Bostik",
@@ -391,51 +392,51 @@ export const CATEGORIES: ProductCategory[] = [
       {
         "id": "yapistirici-kimyasallar-1",
         "image": "/images/img-2026-12-19-142513.png",
-        "title": "Dayson Extra PU Sealant",
+        "title": "Dayson Extra Profesyonel PU Sealant",
         "brand": "Dayson",
-        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Dayson%20Extra%20PU%20Sealant%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
+        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Dayson%20Extra%20Profesyonel%20PU%20Sealant%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       },
       {
         "id": "yapistirici-kimyasallar-2",
         "image": "/images/img-2026-12-19-142558.png",
-        "title": "Soudal Silicone U Sanitary",
+        "title": "Soudal Silicone U Sanitary Silikon",
         "brand": "Soudal",
-        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Soudal%20Silicone%20U%20Sanitary%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
+        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Soudal%20Silicone%20U%20Sanitary%20Silikon%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       },
       {
         "id": "yapistirici-kimyasallar-3",
         "image": "/images/img-2026-12-19-142633.png",
-        "title": "Soudal Acryrub Akrilik Mastik",
+        "title": "Soudal Acryrub Boyanabilir Akrilik Mastik",
         "brand": "Soudal",
-        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Soudal%20Acryrub%20Akrilik%20Mastik%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
+        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Soudal%20Acryrub%20Boyanabilir%20Akrilik%20Mastik%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       },
       {
         "id": "yapistirici-kimyasallar-4",
         "image": "/images/img-2026-12-19-142702.png",
-        "title": "NP1 Elastic Poliüretan Mastik",
+        "title": "NP1 Elastic MS İnşaat Mastiği",
         "brand": "NP1",
-        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20NP1%20Elastic%20Poli%C3%BCretan%20Mastik%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
+        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20NP1%20Elastic%20MS%20%C4%B0n%C5%9Faat%20Masti%C4%9Fi%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       },
       {
         "id": "yapistirici-kimyasallar-5",
         "image": "/images/img-2026-12-19-151643.png",
-        "title": "Bostik Çekobond 007 High Tack",
+        "title": "Bostik Çekobond 007 High Tack Yapıştırıcı",
         "brand": "Bostik",
-        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Bostik%20%C3%87ekobond%20007%20High%20Tack%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
+        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Bostik%20%C3%87ekobond%20007%20High%20Tack%20Yap%C4%B1%C5%9Ft%C4%B1r%C4%B1c%C4%B1%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       },
       {
         "id": "yapistirici-kimyasallar-6",
         "image": "/images/img-2026-12-19-151919.png",
-        "title": "Daystar Genel Amaçlı Köpük",
-        "brand": "Dayson",
-        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Daystar%20Genel%20Ama%C3%A7l%C4%B1%20K%C3%B6p%C3%BCk%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
+        "title": "Daystar Genel Amaçlı Köpük 600 gr",
+        "brand": "Daystar",
+        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Daystar%20Genel%20Ama%C3%A7l%C4%B1%20K%C3%B6p%C3%BCk%20600%20gr%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       },
       {
         "id": "yapistirici-kimyasallar-7",
         "image": "/images/img-2026-12-19-151954.png",
-        "title": "Akfix 705 Hızlı Yapıştırıcı",
+        "title": "Akfix 705 Hızlı Yapıştırıcı (MDF Kit)",
         "brand": "Akfix",
-        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Akfix%20705%20H%C4%B1zl%C4%B1%20Yap%C4%B1%C5%9Ft%C4%B1r%C4%B1c%C4%B1%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
+        "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Akfix%20705%20H%C4%B1zl%C4%B1%20Yap%C4%B1%C5%9Ft%C4%B1r%C4%B1c%C4%B1%20(MDF%20Kit)%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       },
       {
         "id": "yapistirici-kimyasallar-8",
@@ -445,7 +446,7 @@ export const CATEGORIES: ProductCategory[] = [
         "whatsappUrl": "https://wa.me/905445305453?text=Merhaba%2C%20Tomax%20TMX-1311%20Kimyasal%20D%C3%BCbel%20i%C3%A7in%20fiyat%20alabilir%20miyim%3F"
       }
     ],
-    "description": "Dayson, Soudal, Bostik, Akfix, Tomax ve NP1 mastik, silikon ve kimyasal dübel."
+    "description": "Dayson, Daystar, Soudal, Bostik, Akfix, Tomax ve NP1 mastik, silikon, köpük ve kimyasal dübel."
   }
 ];
 

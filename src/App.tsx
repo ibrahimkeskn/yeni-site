@@ -117,16 +117,16 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Sağ Kolon (Mobilde üstte): Geniş ve kırpılmamış ürün görseli */}
+              {/* Sağ Kolon (Mobilde üstte): Geniş ve tam çerçeve kahraman görseli */}
               <div className="order-1 lg:order-2 lg:col-span-7 hero-enter-delay-1">
-                <div className="relative w-full aspect-[16/9] lg:aspect-[16/10] rounded-2xl overflow-hidden bg-white border border-white/15 shadow-2xl shadow-black/35">
+                <div className="relative w-full aspect-[16/9] lg:aspect-[16/10] rounded-2xl overflow-hidden bg-hero-dark border border-white/15 shadow-2xl shadow-black/45">
                   <ImageWithFallback
                     src={SITE_INFO.heroImageUrl}
-                    alt="Keskinler Yapı Malzemeleri Bosch ve SGS elektrikli el aletleri"
+                    alt="Keskinler Yapı Malzemeleri akülü matkap, vidalama ve avuç taşlama makineleri"
                     loading="eager"
                     fallbackType="hero"
-                    className="absolute inset-0 w-full h-full object-contain object-center p-3 sm:p-4 lg:p-5"
-                    fallbackClassName="absolute inset-0 w-full h-full rounded-xl"
+                    className="absolute inset-0 w-full h-full object-cover object-right"
+                    fallbackClassName="absolute inset-0 w-full h-full rounded-2xl"
                   />
                 </div>
               </div>
@@ -221,15 +221,15 @@ export default function App() {
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-              <div className="lg:col-span-5 rounded-xl overflow-hidden bg-white p-4 sm:p-5 flex items-center justify-center">
-                <div className="relative w-full aspect-[4/3] max-h-[340px]">
+              <div className="lg:col-span-5 flex items-center">
+                <div className="relative w-full aspect-[3/2] lg:aspect-[4/3] rounded-xl overflow-hidden bg-hero-dark border border-white/15 shadow-xl shadow-black/25">
                   <ImageWithFallback
                     src={SITE_INFO.whyUsImageUrl}
-                    alt="Keskinler Yapı Malzemeleri Dayson, Soudal ve NP1 yapıştırıcı ve mastik çeşitleri"
+                    alt="Keskinler Yapı Malzemeleri el aletleri, akülü matkap ve iş güvenliği ekipmanları"
                     loading="eager"
                     fallbackType="why-us"
-                    className="absolute inset-0 w-full h-full object-contain rounded-lg"
-                    fallbackClassName="absolute inset-0 w-full h-full rounded-lg"
+                    className="absolute inset-0 w-full h-full object-cover object-center"
+                    fallbackClassName="absolute inset-0 w-full h-full rounded-xl"
                   />
                 </div>
               </div>
