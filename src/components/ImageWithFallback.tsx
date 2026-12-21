@@ -7,7 +7,6 @@ import {
   Wrench,
   Zap,
 } from 'lucide-react';
-import { PREVIEW_IMAGE_FALLBACKS } from '../data/catalog';
 
 export type FallbackType =
   | 'logo'
@@ -52,35 +51,24 @@ export function ImageWithFallback({
   alt,
   className = '',
   fallbackClassName = '',
-  loading = 'lazy',
+  loading = 'eager',
   theme = 'light',
   fallbackType = 'product',
   brand,
 }: ImageWithFallbackProps) {
-  // stage 0: primary local /images/... path
-  // stage 1: original preview URL fallback (works in authenticated preview)
-  // stage 2: clean branded icon fallback (never broken)
-  const backupSrc = PREVIEW_IMAGE_FALLBACKS[src];
-  const [stage, setStage] = useState<0 | 1 | 2>(src ? 0 : 2);
+  const [failed, setFailed] = useState(!src);
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
-    setStage(src ? 0 : 2);
+    setFailed(!src);
+    setRetryCount(0);
   }, [src]);
 
-  const handleError = () => {
-    setStage((prev) => {
-      if (prev === 0 && backupSrc && backupSrc !== src) {
-        return 1;
-      }
-      return 2;
-    });
-  };
-
-  if (stage === 2) {
+  if (failed) {
     if (fallbackType === 'logo') {
       return (
         <img
-          src="/favicon.svg"
+          src="/images/logo.svg"
           alt={alt}
           className={className}
         />
@@ -155,15 +143,22 @@ export function ImageWithFallback({
     );
   }
 
-  const currentSrc = stage === 0 ? src : backupSrc;
+  const effectiveSrc =
+    retryCount > 0 ? `${src}${src.includes('?') ? '&' : '?'}r=${retryCount}` : src;
 
   return (
     <img
-      src={currentSrc}
+      src={effectiveSrc}
       alt={alt}
       loading={loading}
-      referrerPolicy="no-referrer"
-      onError={handleError}
+      decoding="sync"
+      onError={() => {
+        if (retryCount < 1 && src) {
+          window.setTimeout(() => setRetryCount((c) => c + 1), 600);
+        } else {
+          setFailed(true);
+        }
+      }}
       className={className}
     />
   );

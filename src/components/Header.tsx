@@ -49,7 +49,7 @@ export function Header({ onNavigate }: HeaderProps) {
             alt="Keskinler Yapı Malzemeleri Logo"
             loading="eager"
             fallbackType="logo"
-            className="w-9 h-9 rounded-lg object-contain bg-white shrink-0"
+            className="w-10 h-10 rounded-lg object-contain bg-white shrink-0"
           />
           <span className="font-headline font-bold text-[17px] tracking-tight text-hero-dark">
             {SITE_INFO.shortName}

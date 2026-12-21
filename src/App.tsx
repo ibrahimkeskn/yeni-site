@@ -119,15 +119,14 @@ export default function App() {
 
               {/* Sağ Kolon (Mobilde üstte): Geniş ve kırpılmamış ürün görseli */}
               <div className="order-1 lg:order-2 lg:col-span-7 hero-enter-delay-1">
-                <div className="w-full aspect-[16/9] lg:aspect-[16/10] rounded-2xl overflow-hidden bg-hero-surface border border-white/15 shadow-2xl shadow-black/35">
+                <div className="relative w-full aspect-[16/9] lg:aspect-[16/10] rounded-2xl overflow-hidden bg-white border border-white/15 shadow-2xl shadow-black/35">
                   <ImageWithFallback
                     src={SITE_INFO.heroImageUrl}
-                    alt="Keskinler Yapı Malzemeleri akülü matkap, vidalama ve avuç taşlama makineleri"
+                    alt="Keskinler Yapı Malzemeleri Bosch ve SGS elektrikli el aletleri"
                     loading="eager"
-                    theme="dark"
                     fallbackType="hero"
-                    className="w-full h-full object-cover object-center"
-                    fallbackClassName="w-full h-full"
+                    className="absolute inset-0 w-full h-full object-contain object-center p-3 sm:p-4 lg:p-5"
+                    fallbackClassName="absolute inset-0 w-full h-full rounded-xl"
                   />
                 </div>
               </div>
@@ -163,16 +162,19 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleOpenCategory(category.id)}
-                      className="w-full block aspect-[16/10] bg-white p-3 border-b border-light-outline-variant/60 cursor-pointer"
+                      className="w-full block bg-white border-b border-light-outline-variant/60 cursor-pointer text-left"
                       aria-label={`${category.title} ürünlerini gör`}
                     >
-                      <ImageWithFallback
-                        src={category.coverImage}
-                        alt={category.title}
-                        fallbackType={category.id as 'el-aletleri' | 'elektrikli-el-aletleri' | 'elektrik-malzemeleri' | 'yapistirici-kimyasallar'}
-                        className="w-full h-full object-contain"
-                        fallbackClassName="w-full h-full rounded-lg"
-                      />
+                      <div className="relative w-full aspect-[16/10] bg-white">
+                        <ImageWithFallback
+                          src={category.coverImage}
+                          alt={category.title}
+                          loading="eager"
+                          fallbackType={category.id as 'el-aletleri' | 'elektrikli-el-aletleri' | 'elektrik-malzemeleri' | 'yapistirici-kimyasallar'}
+                          className="absolute inset-0 w-full h-full object-contain p-3"
+                          fallbackClassName="absolute inset-0 w-full h-full rounded-lg"
+                        />
+                      </div>
                     </button>
 
                     <div className="p-5 flex flex-col gap-2.5">
@@ -219,15 +221,17 @@ export default function App() {
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-              <div className="lg:col-span-5 rounded-xl overflow-hidden bg-hero-dark p-2 flex">
-                <ImageWithFallback
-                  src={SITE_INFO.whyUsImageUrl}
-                  alt="Keskinler Yapı Malzemeleri el aletleri"
-                  fallbackType="why-us"
-                  theme="dark"
-                  className="w-full h-full min-h-[260px] object-cover rounded-lg"
-                  fallbackClassName="w-full min-h-[260px] rounded-lg"
-                />
+              <div className="lg:col-span-5 rounded-xl overflow-hidden bg-white p-4 sm:p-5 flex items-center justify-center">
+                <div className="relative w-full aspect-[4/3] max-h-[340px]">
+                  <ImageWithFallback
+                    src={SITE_INFO.whyUsImageUrl}
+                    alt="Keskinler Yapı Malzemeleri Dayson, Soudal ve NP1 yapıştırıcı ve mastik çeşitleri"
+                    loading="eager"
+                    fallbackType="why-us"
+                    className="absolute inset-0 w-full h-full object-contain rounded-lg"
+                    fallbackClassName="absolute inset-0 w-full h-full rounded-lg"
+                  />
+                </div>
               </div>
 
               <div className="lg:col-span-7 flex flex-col justify-center gap-6">

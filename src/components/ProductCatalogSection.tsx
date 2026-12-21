@@ -242,13 +242,14 @@ export function ProductCatalogSection({
                     }}
                     className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5 cursor-pointer hover:bg-light-surface-container-low/40 transition-colors"
                   >
-                    <div className="w-full sm:w-44 aspect-[16/10] shrink-0 rounded-lg bg-light-surface-container-low/60 overflow-hidden flex items-center justify-center p-2">
+                    <div className="relative w-full sm:w-44 aspect-[16/10] shrink-0 rounded-lg bg-light-surface-container-low/60 overflow-hidden">
                       <ImageWithFallback
                         src={cat.coverImage}
                         alt={cat.title}
+                        loading="eager"
                         fallbackType={cat.id as 'el-aletleri' | 'elektrikli-el-aletleri' | 'elektrik-malzemeleri' | 'yapistirici-kimyasallar'}
-                        className="w-full h-full object-contain"
-                        fallbackClassName="w-full h-full rounded-md"
+                        className="absolute inset-0 w-full h-full object-contain p-2"
+                        fallbackClassName="absolute inset-0 w-full h-full rounded-md"
                       />
                     </div>
 
@@ -327,15 +328,15 @@ export function ProductCatalogSection({
             </div>
 
             <div className="grid sm:grid-cols-2 gap-6 items-center">
-              <div className="aspect-square rounded-xl border border-light-outline-variant bg-white p-4 flex items-center justify-center">
+              <div className="relative w-full aspect-square rounded-xl border border-light-outline-variant bg-white overflow-hidden">
                 <ImageWithFallback
                   src={selected.product.image}
                   alt={selected.product.title}
                   loading="eager"
                   fallbackType={(CATEGORIES.find((c) => c.title === selected.categoryTitle)?.id || 'product') as 'el-aletleri' | 'elektrikli-el-aletleri' | 'elektrik-malzemeleri' | 'yapistirici-kimyasallar' | 'product'}
                   brand={selected.product.brand}
-                  className="w-full h-full object-contain"
-                  fallbackClassName="w-full h-full rounded-lg"
+                  className="absolute inset-0 w-full h-full object-contain p-4"
+                  fallbackClassName="absolute inset-0 w-full h-full rounded-lg"
                 />
               </div>
 
@@ -418,14 +419,15 @@ function ProductCard({ product, categoryId, onSelect }: ProductCardProps) {
       }}
       className="interactive-card h-full rounded-xl border border-light-outline-variant hover:border-brand-gold bg-white overflow-hidden flex flex-col justify-between cursor-pointer text-left"
     >
-      <div className="bg-white border-b border-light-outline-variant/60 p-3 aspect-square flex items-center justify-center">
+      <div className="relative w-full aspect-square bg-white border-b border-light-outline-variant/60 overflow-hidden">
         <ImageWithFallback
           src={product.image}
           alt={product.title}
+          loading="eager"
           fallbackType={categoryId as 'el-aletleri' | 'elektrikli-el-aletleri' | 'elektrik-malzemeleri' | 'yapistirici-kimyasallar' | 'product'}
           brand={product.brand}
-          className="w-full h-full object-contain"
-          fallbackClassName="w-full h-full rounded-lg"
+          className="absolute inset-0 w-full h-full object-contain p-3"
+          fallbackClassName="absolute inset-0 w-full h-full rounded-lg"
         />
       </div>
 

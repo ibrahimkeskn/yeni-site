@@ -8,7 +8,7 @@ interface RevealSectionProps {
 
 export function RevealSection({ id, className = '', children }: RevealSectionProps) {
   const ref = useRef<HTMLElement | null>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     const el = ref.current;
@@ -23,11 +23,15 @@ export function RevealSection({ id, className = '', children }: RevealSectionPro
       return;
     }
 
+    // Uzun bölümleri (özellikle mobil ürün kataloğu) asla opacity:0 veya GPU katmanına hapsetme
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.95) {
+    const isTallOnScreen = rect.height > window.innerHeight * 1.1;
+    if (isTallOnScreen || rect.top < window.innerHeight * 1.15) {
       setVisible(true);
       return;
     }
+
+    setVisible(false);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -38,11 +42,20 @@ export function RevealSection({ id, className = '', children }: RevealSectionPro
           }
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' },
+      { threshold: 0, rootMargin: '120px 0px 120px 0px' },
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+
+    // Eski mobil WebView'lar için emniyet zamanlayıcısı
+    const safetyTimer = window.setTimeout(() => {
+      setVisible(true);
+    }, 900);
+
+    return () => {
+      window.clearTimeout(safetyTimer);
+      observer.disconnect();
+    };
   }, []);
 
   return (
