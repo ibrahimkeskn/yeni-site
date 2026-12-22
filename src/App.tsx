@@ -20,7 +20,7 @@ import { CATEGORIES, SITE_INFO } from './data/catalog';
 export default function App() {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({
-    'el-aletleri': true,
+    'el-aletleri': false,
     'elektrikli-el-aletleri': false,
     'elektrik-malzemeleri': false,
     'yapistirici-kimyasallar': false,
@@ -97,14 +97,14 @@ export default function App() {
                   <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                     <a
                       href={SITE_INFO.phone1Href}
-                      className="interactive-btn inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-full bg-hero-surface border border-white/20 hover:border-light-inverse-primary text-white font-mono font-semibold text-xs sm:text-[13px] tabular-nums whitespace-nowrap"
+                      className="interactive-btn inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-full bg-hero-surface border border-white/20 hover:border-light-inverse-primary text-white font-headline font-bold text-xs sm:text-[13px] tabular-nums whitespace-nowrap"
                     >
                       <Phone className="w-3.5 h-3.5 text-light-inverse-primary shrink-0" aria-hidden="true" />
                       <span>{SITE_INFO.phone1Display}</span>
                     </a>
                     <a
                       href={SITE_INFO.phone2Href}
-                      className="interactive-btn inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-full bg-hero-surface border border-white/20 hover:border-light-inverse-primary text-white font-mono font-semibold text-xs sm:text-[13px] tabular-nums whitespace-nowrap"
+                      className="interactive-btn inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-full bg-hero-surface border border-white/20 hover:border-light-inverse-primary text-white font-headline font-bold text-xs sm:text-[13px] tabular-nums whitespace-nowrap"
                     >
                       <Phone className="w-3.5 h-3.5 text-light-inverse-primary shrink-0" aria-hidden="true" />
                       <span>{SITE_INFO.phone2Display}</span>
@@ -351,11 +351,11 @@ export default function App() {
                     <div className="flex flex-col gap-1 text-[15px] text-white tabular-nums">
                       <p>
                         Hafta içi:{' '}
-                        <span className="font-mono font-semibold">{SITE_INFO.weekdayHours}</span>
+                        <span className="font-headline font-semibold">{SITE_INFO.weekdayHours}</span>
                       </p>
                       <p>
                         Hafta sonu:{' '}
-                        <span className="font-mono font-semibold">{SITE_INFO.weekendHours}</span>{' '}
+                        <span className="font-headline font-semibold">{SITE_INFO.weekendHours}</span>{' '}
                         <span className="text-light-inverse-primary font-semibold">(Pazar Açık)</span>
                       </p>
                     </div>
@@ -368,14 +368,14 @@ export default function App() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <a
                         href={SITE_INFO.phone1Href}
-                        className="interactive-btn inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-hero-surface border border-white/20 hover:border-light-inverse-primary font-mono font-semibold text-sm text-white tabular-nums whitespace-nowrap"
+                        className="interactive-btn inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-hero-surface border border-white/20 hover:border-light-inverse-primary font-headline font-bold text-sm text-white tabular-nums whitespace-nowrap"
                       >
                         <Phone className="w-4 h-4 text-light-inverse-primary shrink-0" aria-hidden="true" />
                         <span>{SITE_INFO.phone1Display}</span>
                       </a>
                       <a
                         href={SITE_INFO.phone2Href}
-                        className="interactive-btn inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-hero-surface border border-white/20 hover:border-light-inverse-primary font-mono font-semibold text-sm text-white tabular-nums whitespace-nowrap"
+                        className="interactive-btn inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-hero-surface border border-white/20 hover:border-light-inverse-primary font-headline font-bold text-sm text-white tabular-nums whitespace-nowrap"
                       >
                         <Phone className="w-4 h-4 text-light-inverse-primary shrink-0" aria-hidden="true" />
                         <span>{SITE_INFO.phone2Display}</span>
@@ -388,7 +388,9 @@ export default function App() {
                       className="interactive-btn w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-whatsapp hover:bg-[#166534] text-white font-semibold text-[15px]"
                     >
                       <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
-                      <span>WhatsApp: {SITE_INFO.phone1Display}</span>
+                      <span>
+                        WhatsApp: <span className="font-headline font-bold tabular-nums">{SITE_INFO.phone1Display}</span>
+                      </span>
                     </a>
                     <a
                       href={`mailto:${SITE_INFO.email}`}
@@ -465,7 +467,7 @@ export default function App() {
           </div>
 
           <div className="flex flex-col md:items-end gap-2">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-mono font-semibold text-hero-dark tabular-nums">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-headline font-bold text-hero-dark tabular-nums">
               <a
                 href={SITE_INFO.phone1Href}
                 className="hover:text-brand-gold hover:underline underline-offset-4 transition-colors"

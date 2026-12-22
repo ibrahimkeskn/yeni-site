@@ -427,7 +427,7 @@ export function ProductCatalogSection({
                   </a>
                   <a
                     href={SITE_INFO.phone1Href}
-                    className="interactive-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-hero-dark font-mono font-semibold text-sm tabular-nums"
+                    className="interactive-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-hero-dark font-headline font-bold text-sm tabular-nums"
                   >
                     <Phone className="w-4 h-4 text-brand-gold shrink-0" aria-hidden="true" />
                     <span>{SITE_INFO.phone1Display}</span>

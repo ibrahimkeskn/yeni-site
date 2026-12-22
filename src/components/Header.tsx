@@ -130,7 +130,7 @@ export function Header({ onNavigate }: HeaderProps) {
           ))}
           <a
             href={SITE_INFO.phone1Href}
-            className="mt-1 py-3 px-3 rounded-lg font-mono font-semibold text-[15px] text-brand-gold bg-white border border-light-outline-variant/70 text-center tabular-nums"
+            className="mt-1 py-3 px-3 rounded-lg font-headline font-bold text-[15px] text-brand-gold bg-white border border-light-outline-variant/70 text-center tabular-nums"
           >
             Ara: {SITE_INFO.phone1Display}
           </a>
