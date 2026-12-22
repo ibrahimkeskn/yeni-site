@@ -136,7 +136,7 @@ export function Header({ onNavigate }: HeaderProps) {
           </a>
         </nav>
       )}
-    </header> <link rel="icon" href="/favicon.ico" type="image/x-icon"> 
+    </header> 
 
   );
 }
